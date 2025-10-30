@@ -10,12 +10,13 @@ import { UserService } from '../user.service';
   templateUrl: './user-list.component.html',
   styleUrl: './user-list.component.css'
 })
-export class UserListComponent implements OnInit {
+export class UserListComponent{
   users: User[] = [];
 
-  constructor(private userService: UserService) {}
-
-  ngOnInit(): void {
+  constructor(private userService: UserService) {
     this.users = this.userService.getUsers();
   }
+  // ngOnInit(): void {
+  //   this.users = this.userService.getUsers();
+  // }
 }
