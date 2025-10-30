@@ -2,36 +2,33 @@
   <h2>Add User</h2>
 
   <div *ngIf="submitted" class="success">
-    ✓ User added successfully! (Form will reset in 2 seconds)
+  User added successfully! 
   </div>
 
-  <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
-    
+  <form (ngSubmit)="onSubmit()" #formRef="ngForm">
     <div class="form-group">
       <label>Name:</label>
-      <input type="text" formControlName="name" class="form-control">
-      <div *ngIf="hasError('name', 'required')" class="error">
-        Name is required
-      </div>
-      <div *ngIf="hasError('name', 'minlength')" class="error">
-        Name must be at least 3 characters
-      </div>
+      <input 
+        type="text" 
+        name="name" 
+        [(ngModel)]="name" 
+        required 
+        minlength="3" 
+        class="form-control">
     </div>
 
     <div class="form-group">
       <label>Email:</label>
-      <input type="email" formControlName="email" class="form-control">
-      <div *ngIf="hasError('email', 'required')" class="error">
-        Email is required
-      </div>
-      <div *ngIf="hasError('email', 'email')" class="error">
-        Invalid email format
-      </div>
+      <input 
+        type="email" 
+        name="email" 
+        [(ngModel)]="email" 
+        required 
+        class="form-control">
     </div>
 
-    <button type="submit" [disabled]="!userForm.valid">
+    <button type="submit" [disabled]="formRef.invalid">
       Submit
     </button>
-
   </form>
 </div>

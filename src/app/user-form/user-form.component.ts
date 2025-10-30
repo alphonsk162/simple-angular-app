@@ -1,33 +1,42 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormsModule } from '@angular/forms'; 
+import { UserService } from '../user.service';
 
 @Component({
   selector: 'app-user-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './user-form.component.html',
-  styleUrl: './user-form.component.css'
+  styleUrls: ['./user-form.component.css']
 })
 export class UserFormComponent {
-  userForm: FormGroup;
+  name = '';
+  email = '';
   submitted = false;
 
-  constructor(private fb: FormBuilder) {
-    this.userForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(3)]],
-      email: ['', [Validators.required, Validators.email]]
-    });
-  }
+  // users: any[] = [];
 
-  onSubmit(): void {
-    if (this.userForm.valid) {
-      console.log('Form Data:', this.userForm.value);
+  constructor(private userService: UserService) {}
+
+  onSubmit() {
+    if (this.name && this.email) {
+      const newUser = { name: this.name, email: this.email };
+      
+      this.userService.addUser(newUser);
+
+      // this.users = this.userService.getUsers();
+
+      // console.log('User added:', this.users);
+
       this.submitted = true;
       setTimeout(() => {
-        this.userForm.reset();
+        this.name = '';
+        this.email = '';
         this.submitted = false;
       }, 2000);
     }
   }
 }
+
+
